@@ -14,7 +14,7 @@
       "name": "BSD 3-Clause License",
       "identifier": "BSD-3-Clause"
     },
-    "version": "1.4.37"
+    "version": "1.4.38"
   },
   "paths": {
     "/token/": {
@@ -1757,6 +1757,84 @@
                   "description": "resets the gathered evidence in a case",
                   "value": {
                     "summary": "resets the gathered evidence in a case",
+                    "case_id": "my_case",
+                    "as_user": "demo"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "User is not authenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden local user as target",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": [
+              "cases:write"
+            ]
+          }
+        ]
+      }
+    },
+    "/cases/reset_outputs": {
+      "post": {
+        "tags": [
+          "cases"
+        ],
+        "summary": "Reset Outputs",
+        "description": "**Resets output list in a case**",
+        "operationId": "reset_outputs_cases_reset_outputs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CaseIdGeneric"
+              },
+              "examples": {
+                "resets the outputs list in a case": {
+                  "summary": "resets the outputs list in a case",
+                  "description": "resets the outputs list in a case",
+                  "value": {
+                    "summary": "resets the outputs list in a case",
                     "case_id": "my_case",
                     "as_user": "demo"
                   }
