@@ -14,7 +14,7 @@
       "name": "BSD 3-Clause License",
       "identifier": "BSD-3-Clause"
     },
-    "version": "1.4.41"
+    "version": "1.4.43"
   },
   "paths": {
     "/token/": {
@@ -5620,14 +5620,14 @@
         }
       }
     },
-    "/pictures/checksum/": {
+    "/pictures/checksum": {
       "post": {
         "tags": [
           "pictures"
         ],
         "summary": "Checksum Pictures",
         "description": "**Gets checksums for files in the target Pictures directory**",
-        "operationId": "checksum_pictures_pictures_checksum__post",
+        "operationId": "checksum_pictures_pictures_checksum_post",
         "security": [
           {
             "OAuth2PasswordBearer": [
@@ -5637,22 +5637,25 @@
         ],
         "parameters": [
           {
-            "name": "target",
+            "name": "targets",
             "in": "query",
             "required": false,
             "schema": {
               "anyOf": [
                 {
-                  "type": "string"
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
                 },
                 {
                   "type": "null"
                 }
               ],
-              "description": "directory or file to check within pictures directory",
-              "title": "Target"
+              "description": "list of directories and files to check within pictures directory",
+              "title": "Targets"
             },
-            "description": "directory or file to check within pictures directory"
+            "description": "list of directories and files to check within pictures directory"
           },
           {
             "name": "as_user",
@@ -5733,13 +5736,13 @@
         }
       }
     },
-    "/pictures/copy/": {
+    "/pictures/copy": {
       "post": {
         "tags": [
           "pictures"
         ],
         "summary": "Copy Picture",
-        "operationId": "copy_picture_pictures_copy__post",
+        "operationId": "copy_picture_pictures_copy_post",
         "requestBody": {
           "content": {
             "application/json": {
@@ -5928,13 +5931,129 @@
         }
       }
     },
-    "/pictures/upload/": {
+    "/pictures/download": {
+      "post": {
+        "tags": [
+          "pictures"
+        ],
+        "summary": "Download Pictures",
+        "description": "**Downloads files from the user's Pictures directory**",
+        "operationId": "download_pictures_pictures_download_post",
+        "security": [
+          {
+            "OAuth2PasswordBearer": [
+              "videos:write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "targets",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "list of files to download within pictures directory",
+              "title": "Targets"
+            },
+            "description": "list of files to download within pictures directory"
+          },
+          {
+            "name": "as_user",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "the target local user (None means default local user)",
+              "title": "As User"
+            },
+            "description": "the target local user (None means default local user)"
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "an API version to use, if different than current",
+              "title": "Version"
+            },
+            "description": "an API version to use, if different than current"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "User is not authenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden local user as target",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pictures/upload": {
       "post": {
         "tags": [
           "pictures"
         ],
         "summary": "Upload Picture",
-        "operationId": "upload_picture_pictures_upload__post",
+        "operationId": "upload_picture_pictures_upload_post",
         "security": [
           {
             "OAuth2PasswordBearer": [
@@ -6021,7 +6140,7 @@
           "content": {
             "multipart/form-data": {
               "schema": {
-                "$ref": "#/components/schemas/Body_upload_picture_pictures_upload__post"
+                "$ref": "#/components/schemas/Body_upload_picture_pictures_upload_post"
               }
             }
           }
@@ -10153,6 +10272,156 @@
         ]
       }
     },
+    "/tracks/filter_story": {
+      "post": {
+        "tags": [
+          "tracks"
+        ],
+        "summary": "Filter Story",
+        "description": "**Get story results after targeted filters and extensive options**",
+        "operationId": "filter_story_tracks_filter_story_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FilteredTrackStory"
+              },
+              "examples": {
+                "time-sorted crop images filtered by cameras, start, and end time": {
+                  "summary": "time-sorted crop images filtered by cameras, start, and end time",
+                  "description": "time-sorted crop images filtered by cameras, start, and end time",
+                  "value": {
+                    "config_name": "sample_tracking_track",
+                    "track_id": "suspect",
+                    "index_start": 0,
+                    "max_story": 300,
+                    "sort_type": "Time (Asc)",
+                    "camera_name": [
+                      "camera1_handgun_20240927_195958",
+                      "camera2_handgun_20240927_195959",
+                      "camera3_handgun_20240927_195958",
+                      "camera4_handgun_20240927_200000"
+                    ],
+                    "start_time": "2024-09-27 20:02:56",
+                    "end_time": "2024-09-27 20:04:00",
+                    "include_crops": true,
+                    "include_originals": false,
+                    "as_user": "demo"
+                  }
+                },
+                "similarity-sorted original images filtered by cameras, start, and end time": {
+                  "summary": "similarity-sorted crop images filtered by cameras, start, and end time",
+                  "description": "similarity-sorted crop images filtered by cameras, start, and end time",
+                  "value": {
+                    "config_name": "sample_tracking_track",
+                    "track_id": "suspect",
+                    "index_start": 0,
+                    "max_story": 300,
+                    "sort_type": "Similarity (Desc)",
+                    "camera_name": [
+                      "camera1_handgun_20240927_195958",
+                      "camera2_handgun_20240927_195959",
+                      "camera3_handgun_20240927_195958",
+                      "camera4_handgun_20240927_200000"
+                    ],
+                    "start_time": "2024-09-27 20:02:56",
+                    "end_time": "2024-09-27 20:04:00",
+                    "include_crops": false,
+                    "include_originals": true,
+                    "as_user": "demo"
+                  }
+                },
+                "similarity-sorted crop images filtered by gps": {
+                  "summary": "similarity-sorted crop images filtered by gps",
+                  "description": "similarity-sorted crop images filtered by gps",
+                  "value": {
+                    "config_name": "sample_tracking_track",
+                    "track_id": "suspect",
+                    "index_start": 600,
+                    "max_story": 300,
+                    "sort_type": "Similarity (Desc)",
+                    "gps": [
+                      36.081256308689575,
+                      -115.08598141719705
+                    ],
+                    "distance": "40",
+                    "include_crops": true,
+                    "as_user": "demo"
+                  }
+                },
+                "paging similarity-sorted crop images filtered by cameras": {
+                  "summary": "paging similarity-sorted crop images filtered by cameras",
+                  "description": "paging similarity-sorted crop images filtered by cameras",
+                  "value": {
+                    "config_name": "sample_tracking_track",
+                    "track_id": "suspect",
+                    "index_start": 600,
+                    "max_story": 300,
+                    "sort_type": "Similarity (Desc)",
+                    "camera_name": [
+                      "camera1_handgun_20240927_195958",
+                      "camera2_handgun_20240927_195959",
+                      "camera3_handgun_20240927_195958",
+                      "camera4_handgun_20240927_200000"
+                    ],
+                    "include_crops": true,
+                    "as_user": "demo"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "User is not authenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden local user as target",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": [
+              "replays:read"
+            ]
+          }
+        ]
+      }
+    },
     "/tracks/new_config": {
       "post": {
         "tags": [
@@ -11995,14 +12264,14 @@
         }
       }
     },
-    "/videos/checksum/": {
+    "/videos/checksum": {
       "post": {
         "tags": [
           "videos"
         ],
         "summary": "Checksum Videos",
         "description": "**Gets checksums for files in the target videos directory**",
-        "operationId": "checksum_videos_videos_checksum__post",
+        "operationId": "checksum_videos_videos_checksum_post",
         "security": [
           {
             "OAuth2PasswordBearer": [
@@ -12012,22 +12281,25 @@
         ],
         "parameters": [
           {
-            "name": "target",
+            "name": "targets",
             "in": "query",
             "required": false,
             "schema": {
               "anyOf": [
                 {
-                  "type": "string"
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
                 },
                 {
                   "type": "null"
                 }
               ],
-              "description": "directory or file to check within videos directory",
-              "title": "Target"
+              "description": "list of directories and files to check within videos directory",
+              "title": "Targets"
             },
-            "description": "directory or file to check within videos directory"
+            "description": "list of directories and files to check within videos directory"
           },
           {
             "name": "as_user",
@@ -12221,13 +12493,129 @@
         }
       }
     },
-    "/videos/upload/": {
+    "/videos/download": {
+      "post": {
+        "tags": [
+          "videos"
+        ],
+        "summary": "Download Pictures",
+        "description": "**Downloads files from the user's Pictures directory**",
+        "operationId": "download_pictures_videos_download_post",
+        "security": [
+          {
+            "OAuth2PasswordBearer": [
+              "videos:write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "targets",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "list of files to download within Videos directory",
+              "title": "Targets"
+            },
+            "description": "list of files to download within Videos directory"
+          },
+          {
+            "name": "as_user",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "the target local user (None means default local user)",
+              "title": "As User"
+            },
+            "description": "the target local user (None means default local user)"
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "an API version to use, if different than current",
+              "title": "Version"
+            },
+            "description": "an API version to use, if different than current"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "User is not authenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden local user as target",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/videos/upload": {
       "post": {
         "tags": [
           "videos"
         ],
         "summary": "Upload Video",
-        "operationId": "upload_video_videos_upload__post",
+        "operationId": "upload_video_videos_upload_post",
         "security": [
           {
             "OAuth2PasswordBearer": [
@@ -12314,7 +12702,7 @@
           "content": {
             "multipart/form-data": {
               "schema": {
-                "$ref": "#/components/schemas/Body_upload_video_videos_upload__post"
+                "$ref": "#/components/schemas/Body_upload_video_videos_upload_post"
               }
             }
           }
@@ -13546,7 +13934,7 @@
         ],
         "title": "Body_login_for_access_token_token__post"
       },
-      "Body_upload_picture_pictures_upload__post": {
+      "Body_upload_picture_pictures_upload_post": {
         "properties": {
           "file": {
             "type": "string",
@@ -13560,9 +13948,9 @@
         "required": [
           "file"
         ],
-        "title": "Body_upload_picture_pictures_upload__post"
+        "title": "Body_upload_picture_pictures_upload_post"
       },
-      "Body_upload_video_videos_upload__post": {
+      "Body_upload_video_videos_upload_post": {
         "properties": {
           "file": {
             "type": "string",
@@ -13576,7 +13964,7 @@
         "required": [
           "file"
         ],
-        "title": "Body_upload_video_videos_upload__post"
+        "title": "Body_upload_video_videos_upload_post"
       },
       "CameraGroupConfigUsername": {
         "properties": {
@@ -14491,6 +14879,177 @@
         ],
         "title": "EventTypeEnum"
       },
+      "FilteredTrackStory": {
+        "properties": {
+          "config_name": {
+            "type": "string",
+            "title": "Config Name",
+            "description": "The config dir name in replay dir"
+          },
+          "track_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Track Id",
+            "description": "Track ID to refer to",
+            "default": "Track ID"
+          },
+          "sort_type": {
+            "$ref": "#/components/schemas/StorySortEnum",
+            "description": "The type of sort to apply to the story",
+            "default": "Similarity (Desc)"
+          },
+          "index_start": {
+            "type": "integer",
+            "title": "Index Start",
+            "description": "the index (0..n) to start story from",
+            "default": 0
+          },
+          "max_story": {
+            "type": "integer",
+            "title": "Max Story",
+            "description": "the maximum story entries to grab",
+            "default": 100,
+            "gte": 1,
+            "lte": 1000
+          },
+          "camera_name": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Camera Name",
+            "description": "The camera dir name in the replay dir (batch-capable)."
+          },
+          "start_time": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Time",
+            "description": "start time in YYYY-MM-DD HH:MM:SS format, if not using index (can be None for any start time)"
+          },
+          "end_time": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Time",
+            "description": "end time in YYYY-MM-DD HH:MM:SS format, if not using index (can be None for any end time)"
+          },
+          "distance_filter": {
+            "type": "string",
+            "title": "Distance Filter",
+            "description": "Maximum distance for gps in feet",
+            "default": "30"
+          },
+          "gps": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gps",
+            "description": "Gps coordinate (lat, lon)"
+          },
+          "include_originals": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Include Originals",
+            "description": "If true, include large original images",
+            "default": false
+          },
+          "include_crops": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Include Crops",
+            "description": "If true, include crop images of detections",
+            "default": false
+          },
+          "as_user": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As User",
+            "description": "the target local user (None means default local user)"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version",
+            "description": "an API version to use, if different than current"
+          }
+        },
+        "type": "object",
+        "required": [
+          "config_name"
+        ],
+        "title": "FilteredTrackStory",
+        "examples": [
+          {
+            "as_user": "demo",
+            "camera_name": [
+              "camera1_handgun_20240927_195958",
+              "camera2_handgun_20240927_195959",
+              "camera3_handgun_20240927_195958",
+              "camera4_handgun_20240927_200000"
+            ],
+            "config_name": "sample_tracking_track",
+            "end_time": "2024-09-27 20:04:00",
+            "include_crops": true,
+            "include_originals": false,
+            "index_start": 0,
+            "max_story": 300,
+            "start_time": "2024-09-27 20:02:56",
+            "track_id": "suspect"
+          }
+        ]
+      },
       "GatherCaseOutputs": {
         "properties": {
           "case_id": {
@@ -15000,7 +15559,8 @@
           "distance_filter": {
             "type": "string",
             "title": "Distance Filter",
-            "description": "Maximum distance for gps in feet"
+            "description": "Maximum distance for gps in feet",
+            "default": "30"
           },
           "time_filter": {
             "type": "string",
@@ -15058,7 +15618,6 @@
           "image_path",
           "config_name",
           "camera_time",
-          "distance_filter",
           "time_filter"
         ],
         "title": "GetSimilarImages",
@@ -16946,6 +17505,16 @@
         ],
         "title": "SortTypes",
         "description": "Predefined choices for sorting types."
+      },
+      "StorySortEnum": {
+        "type": "string",
+        "enum": [
+          "Time (Asc)",
+          "Time (Desc)",
+          "Similarity (Desc)",
+          "Similarity (Asc)"
+        ],
+        "title": "StorySortEnum"
       },
       "Token": {
         "properties": {
