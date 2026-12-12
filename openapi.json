@@ -14,7 +14,7 @@
       "name": "BSD 3-Clause License",
       "identifier": "BSD-3-Clause"
     },
-    "version": "1.4.43"
+    "version": "1.5.1"
   },
   "paths": {
     "/token/": {
@@ -4607,6 +4607,236 @@
         ]
       }
     },
+    "/jobs/": {
+      "post": {
+        "tags": [
+          "jobs"
+        ],
+        "summary": "Get Jobs",
+        "description": "**Gets available jobs**",
+        "operationId": "get_jobs_jobs__post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GetCases"
+              },
+              "examples": {
+                "get list of cases": {
+                  "summary": "get list of cases",
+                  "description": "get list of cases",
+                  "value": {
+                    "as_user": "demo"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "User is not authenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden local user as target",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": [
+              "jobs:read"
+            ]
+          }
+        ]
+      }
+    },
+    "/jobs/status": {
+      "post": {
+        "tags": [
+          "jobs"
+        ],
+        "summary": "Get Job Id",
+        "description": "**Gets the status of a job**",
+        "operationId": "get_job_id_jobs_status_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GetJobId"
+              },
+              "examples": {
+                "get job by id": {
+                  "summary": "get job by id",
+                  "description": "get job by id",
+                  "value": {
+                    "job_id": "1348724",
+                    "as_user": "demo"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "User is not authenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden local user as target",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": [
+              "jobs:read"
+            ]
+          }
+        ]
+      }
+    },
+    "/jobs/delete": {
+      "post": {
+        "tags": [
+          "jobs"
+        ],
+        "summary": "Delete Job Id",
+        "description": "**Deletes a job **",
+        "operationId": "delete_job_id_jobs_delete_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteJobId"
+              },
+              "examples": {
+                "delete job by id": {
+                  "summary": "delete job by id",
+                  "description": "delete job by id",
+                  "value": {
+                    "job_id": "1348724",
+                    "as_user": "demo"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "User is not authenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden local user as target",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": [
+              "jobs:read"
+            ]
+          }
+        ]
+      }
+    },
     "/logs/": {
       "get": {
         "tags": [
@@ -8189,6 +8419,90 @@
                     "indexes": [
                       50,
                       60
+                    ],
+                    "as_user": "demo"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "User is not authenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden local user as target",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": [
+              "replays:read"
+            ]
+          }
+        ]
+      }
+    },
+    "/replays/escalate_time": {
+      "post": {
+        "tags": [
+          "replays"
+        ],
+        "summary": "Escalate Time",
+        "description": "**Escalates date time (YYYY-MM-DD HH:MM:SS) to closest indexes and frames**",
+        "operationId": "escalate_time_replays_escalate_time_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReplayEscalateTime"
+              },
+              "examples": {
+                "batch escalate a time to closest indexes": {
+                  "summary": "batch escalate a time to closest indexes",
+                  "description": "batch escalate a time to closest indexes",
+                  "value": {
+                    "summary": "batch escalate a frame id to closest frame at that event type",
+                    "config_name": "sample_tracking",
+                    "date_folder": "2026-01-01",
+                    "date_time": "2026-01-01 12:00:00",
+                    "camera_name": [
+                      "camera1_handgun_20240927_195958",
+                      "camera2_handgun_20240927_195959"
                     ],
                     "as_user": "demo"
                   }
@@ -14523,6 +14837,49 @@
           }
         ]
       },
+      "DeleteJobId": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Job Id",
+            "description": "The id of the job",
+            "default": "Id of Job"
+          },
+          "as_user": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As User",
+            "description": "the target local user (None means default local user)"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version",
+            "description": "an API version to use, if different than current"
+          }
+        },
+        "type": "object",
+        "title": "DeleteJobId",
+        "examples": [
+          {
+            "as_user": "demo",
+            "job_id": "11111111"
+          }
+        ]
+      },
       "DeleteTrackId": {
         "properties": {
           "as_user": {
@@ -15448,6 +15805,49 @@
           {
             "config_name": "sample_groups",
             "summary": "retrieves groups in config called sample_groups"
+          }
+        ]
+      },
+      "GetJobId": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Job Id",
+            "description": "The id of the job",
+            "default": "Id of Job"
+          },
+          "as_user": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As User",
+            "description": "the target local user (None means default local user)"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version",
+            "description": "an API version to use, if different than current"
+          }
+        },
+        "type": "object",
+        "title": "GetJobId",
+        "examples": [
+          {
+            "as_user": "demo",
+            "job_id": "11111111"
           }
         ]
       },
@@ -16886,6 +17286,108 @@
           }
         ]
       },
+      "ReplayEscalateTime": {
+        "properties": {
+          "config_name": {
+            "type": "string",
+            "title": "Config Name",
+            "description": "The config dir name in replay dir"
+          },
+          "date_folder": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date Folder",
+            "description": "The date dir name (usually in YYYY-MM-DD format) in the replay camera dir"
+          },
+          "event_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Event Name",
+            "description": "The name of the event"
+          },
+          "camera_name": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Camera Name",
+            "description": "The camera dir name in the replay dir (batch-capable).If only one camera, then single zip. If multiple cameras, then zip of multiple camera anomalies calls"
+          },
+          "date_time": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Date Time",
+            "description": "time in YYYY-MM-DD HH:MM:SS format",
+            "default": "Date time"
+          },
+          "as_user": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As User",
+            "description": "the target local user (None means default local user)"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version",
+            "description": "an API version to use, if different than current"
+          }
+        },
+        "type": "object",
+        "required": [
+          "config_name",
+          "camera_name"
+        ],
+        "title": "ReplayEscalateTime",
+        "examples": [
+          {
+            "as_user": "demo",
+            "camera_name": [
+              "camera1_handgun_20240927_195958"
+            ],
+            "config_name": "sample_tracking",
+            "date_folder": "2026-01-01",
+            "date_time": "2026-01-01 12:00:00",
+            "summary": "escalate a time to closest indexes"
+          },
+          {
+            "as_user": "demo",
+            "camera_name": [
+              "camera1_handgun_20240927_195958",
+              "camera2_handgun_20240927_195959"
+            ],
+            "config_name": "sample_tracking",
+            "date_folder": "2026-01-01",
+            "date_time": "2026-01-01 12:00:00",
+            "summary": "batch escalate a frame id to closest frame at that event type"
+          }
+        ]
+      },
       "ReplayEvents": {
         "properties": {
           "config_name": {
@@ -17950,10 +18452,13 @@
               "configs:read": "Read camera and detector configs",
               "configs:write": "Write camera and detector configs",
               "detect": "Can call detect on media",
-              "pictures:read": "Read user Pictures directory",
-              "pictures:write": "Upload or delete user Pictures directory",
+              "jobs:delete": "Delete jobs",
+              "jobs:execute": "Execute jobs",
+              "jobs:read": "Read jobs",
               "logs:read": "Read logs",
               "logs:write": "Write and delete logs",
+              "pictures:read": "Read user Pictures directory",
+              "pictures:write": "Upload or delete user Pictures directory",
               "preferences:read": "Read user preferences",
               "preferences:write": "Write user preferences",
               "processes:read": "Read process information",
