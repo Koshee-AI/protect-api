@@ -14,7 +14,7 @@
       "name": "BSD 3-Clause License",
       "identifier": "BSD-3-Clause"
     },
-    "version": "1.5.1"
+    "version": "1.5.2"
   },
   "paths": {
     "/token/": {
@@ -8500,6 +8500,7 @@
                     "config_name": "sample_tracking",
                     "date_folder": "2026-01-01",
                     "date_time": "2026-01-01 12:00:00",
+                    "event_type": "regularities",
                     "camera_name": [
                       "camera1_handgun_20240927_195958",
                       "camera2_handgun_20240927_195959"
@@ -17316,6 +17317,11 @@
             ],
             "title": "Event Name",
             "description": "The name of the event"
+          },
+          "event_type": {
+            "$ref": "#/components/schemas/EventTypeEnum",
+            "description": "The minimum event type of interest",
+            "default": "regularities"
           },
           "camera_name": {
             "items": {
