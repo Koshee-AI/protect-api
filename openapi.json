@@ -14,7 +14,7 @@
       "name": "BSD 3-Clause License",
       "identifier": "BSD-3-Clause"
     },
-    "version": "1.5.2"
+    "version": "1.5.3"
   },
   "paths": {
     "/token/": {
@@ -8835,6 +8835,112 @@
         ]
       }
     },
+    "/replays/metadata/camera": {
+      "post": {
+        "tags": [
+          "replays"
+        ],
+        "summary": "Get Camera Metadata Simple",
+        "description": "**Gets a list of camera metadata file contents**\n\n  Returns a list of dicts, which does not require unzipping like\n  the more flexible [/replays/metadata](#/replays/get_camera_replay_metadata_replays_metadata_post) call",
+        "operationId": "get_camera_metadata_simple_replays_metadata_camera_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReplayCameraMetadata"
+              },
+              "examples": {
+                "single camera metadata pull": {
+                  "summary": "single camera metadata pull",
+                  "description": "single camera metadata pull",
+                  "value": {
+                    "config_name": "sample_tracking",
+                    "date_folder": "2026-01-01",
+                    "camera_name": [
+                      "handgun_warehouse_20240920_113909"
+                    ],
+                    "as_user": "demo"
+                  }
+                },
+                "batch camera pull": {
+                  "summary": "batch camera pull after forcing index regen",
+                  "description": "batch camera pull after forcing index regen",
+                  "value": {
+                    "config_name": "sample_tracking",
+                    "date_folder": "2026-01-01",
+                    "camera_name": [
+                      "handgun_warehouse_20240920_113909",
+                      "rifle_office_20240924_183659"
+                    ],
+                    "as_user": "demo"
+                  }
+                },
+                "single camera metadata pull from an event": {
+                  "summary": "single camera metadata pull",
+                  "description": "single camera metadata pull",
+                  "value": {
+                    "config_name": "sample_tracking",
+                    "event_name": "example_event",
+                    "camera_name": [
+                      "handgun_warehouse_20240920_113909"
+                    ],
+                    "as_user": "demo"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "User is not authenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden local user as target",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": [
+              "replays:read"
+            ]
+          }
+        ]
+      }
+    },
     "/replays/notifications": {
       "post": {
         "tags": [
@@ -16950,6 +17056,99 @@
             "config_name": "sample_tracking",
             "cur_event_name": "sample_event",
             "new_event_name": "verified_event"
+          }
+        ]
+      },
+      "ReplayCameraMetadata": {
+        "properties": {
+          "config_name": {
+            "type": "string",
+            "title": "Config Name",
+            "description": "The config dir name in replay dir"
+          },
+          "date_folder": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date Folder",
+            "description": "The date dir name (usually in YYYY-MM-DD format) in the replay camera dir"
+          },
+          "event_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Event Name",
+            "description": "The name of the event"
+          },
+          "camera_name": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Camera Name",
+            "description": "The camera dir name in the replay dir (batch-capable).If only one camera, then single zip. If multiple cameras, then zip of multiple camera anomalies calls"
+          },
+          "as_user": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As User",
+            "description": "the target local user (None means default local user)"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version",
+            "description": "an API version to use, if different than current"
+          }
+        },
+        "type": "object",
+        "required": [
+          "config_name",
+          "camera_name"
+        ],
+        "title": "ReplayCameraMetadata",
+        "examples": [
+          {
+            "as_user": "demo",
+            "camera_name": [
+              "camera_1"
+            ],
+            "config_name": "sample_tracking",
+            "date_folder": "2026-01-01",
+            "summary": "single camera metadata pull"
+          },
+          {
+            "as_user": "demo",
+            "camera_name": [
+              "camera_1",
+              "camera_2"
+            ],
+            "config_name": "sample_tracking",
+            "date_folder": "2026-01-01",
+            "summary": "batch camera pull after forcing index regen"
           }
         ]
       },
