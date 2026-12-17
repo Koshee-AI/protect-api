@@ -14,7 +14,7 @@
       "name": "BSD 3-Clause License",
       "identifier": "BSD-3-Clause"
     },
-    "version": "1.5.3"
+    "version": "1.5.4"
   },
   "paths": {
     "/token/": {
@@ -4112,6 +4112,27 @@
                     "compress": false,
                     "max_images": 150
                   }
+                },
+                "gets similar with originals resized to 320x240": {
+                  "summary": "gets similar images with originals resized to 320x240",
+                  "description": "gets similar images with originals resized to 320x240",
+                  "value": {
+                    "image_path": "sample_tracking_track_suspect_track_0.jpg",
+                    "gps": [
+                      36.105166144463404,
+                      -115.17301132670805
+                    ],
+                    "camera_time": "2024-09-27 20:00:00",
+                    "distance_filter": "60",
+                    "time_filter": "5m",
+                    "config_name": "sample_tracking",
+                    "date_folder": "2026-01-01",
+                    "category": "any person",
+                    "event_type": "keyframes",
+                    "compress": false,
+                    "max_images": 50,
+                    "resize_to": "320x240"
+                  }
                 }
               }
             }
@@ -7640,6 +7661,29 @@
                     "as_user": "demo"
                   }
                 },
+                "batch cameras with date range with originals resized to 320x240": {
+                  "summary": "batch camera date range example with originals resized to 320x240",
+                  "description": "batch camera date range example with originals resized to 320x240",
+                  "value": {
+                    "config_name": "sample_tracking",
+                    "date_folder": "2026-01-01",
+                    "camera_name": [
+                      "handgun_warehouse_20240920_113909",
+                      "rifle_office_20240924_183659"
+                    ],
+                    "max_frames": 10,
+                    "start_time": "2024-04-04 00:00:00",
+                    "end_time": "2024-04-05 00:00:00",
+                    "include_crops": false,
+                    "include_originals": true,
+                    "resize_to": "320x240",
+                    "include_metadata": false,
+                    "include_results": false,
+                    "include_index": false,
+                    "compress": false,
+                    "as_user": "demo"
+                  }
+                },
                 "batch cameras with event in date range with originals": {
                   "summary": "batch cameras with event in date range with originals",
                   "description": "batch cameras with event in date range with originals",
@@ -7775,6 +7819,22 @@
                         "max_frames": 10,
                         "include_crops": true,
                         "include_originals": true,
+                        "include_metadata": false,
+                        "include_results": false,
+                        "include_index": false,
+                        "compress": false
+                      },
+                      {
+                        "summary": "single camera index range with resized originals",
+                        "config_name": "sample_tracking",
+                        "date_folder": "2026-01-01",
+                        "camera_name": "camera1_handgun_20240927_195958",
+                        "event_type": "keyframes",
+                        "index_start": 0,
+                        "max_frames": 10,
+                        "include_crops": false,
+                        "include_originals": true,
+                        "resize_to": "320x240",
                         "include_metadata": false,
                         "include_results": false,
                         "include_index": false,
@@ -8640,6 +8700,29 @@
                     "as_user": "demo"
                   }
                 },
+                "batch cameras with date range with originals resized to 320x240": {
+                  "summary": "batch camera date range example with originals resized to 320x240",
+                  "description": "batch camera date range example with originals resized to 320x240",
+                  "value": {
+                    "config_name": "sample_tracking",
+                    "date_folder": "2026-01-01",
+                    "camera_name": [
+                      "handgun_warehouse_20240920_113909",
+                      "rifle_office_20240924_183659"
+                    ],
+                    "max_frames": 10,
+                    "start_time": "2024-04-04 00:00:00",
+                    "end_time": "2024-04-05 00:00:00",
+                    "include_crops": false,
+                    "include_originals": true,
+                    "resize_to": "320x240",
+                    "include_metadata": false,
+                    "include_results": false,
+                    "include_index": false,
+                    "compress": false,
+                    "as_user": "demo"
+                  }
+                },
                 "batch cameras with event in date range with originals": {
                   "summary": "batch cameras with event in date range with originals",
                   "description": "batch cameras with event in date range with originals",
@@ -9019,6 +9102,29 @@
                     "as_user": "demo"
                   }
                 },
+                "batch cameras with date range with resized originals": {
+                  "summary": "batch camera date range example with resized originals",
+                  "description": "batch camera date range example with originals resized to 320x240",
+                  "value": {
+                    "config_name": "sample_tracking",
+                    "date_folder": "2026-01-01",
+                    "camera_name": [
+                      "handgun_warehouse_20240920_113909",
+                      "rifle_office_20240924_183659"
+                    ],
+                    "max_notifications": 10,
+                    "start_time": "2024-04-04 00:00:00",
+                    "end_time": "2024-04-05 00:00:00",
+                    "include_crops": false,
+                    "include_originals": true,
+                    "resize_to": "320x240",
+                    "include_metadata": false,
+                    "include_results": false,
+                    "include_index": false,
+                    "compress": false,
+                    "as_user": "demo"
+                  }
+                },
                 "batch cameras with event name in date range with originals": {
                   "summary": "batch cameras with event name in date range with originals",
                   "description": "batch cameras with event name in date range with originals",
@@ -9166,6 +9272,29 @@
                     "end_time": "2024-04-05 00:00:00",
                     "include_crops": true,
                     "include_originals": true,
+                    "include_metadata": false,
+                    "include_results": false,
+                    "include_index": false,
+                    "compress": false,
+                    "as_user": "demo"
+                  }
+                },
+                "batch cameras with date range with originals resized to 320x240": {
+                  "summary": "batch camera date range example with originals resized to 320x240",
+                  "description": "batch camera date range example with originals resized to 320x240",
+                  "value": {
+                    "config_name": "sample_tracking",
+                    "date_folder": "2026-01-01",
+                    "camera_name": [
+                      "handgun_warehouse_20240920_113909",
+                      "rifle_office_20240924_183659"
+                    ],
+                    "max_frames": 10,
+                    "start_time": "2024-04-04 00:00:00",
+                    "end_time": "2024-04-05 00:00:00",
+                    "include_crops": false,
+                    "include_originals": true,
+                    "resize_to": "320x240",
                     "include_metadata": false,
                     "include_results": false,
                     "include_index": false,
@@ -9462,6 +9591,29 @@
                     "end_time": "2024-04-05 00:00:00",
                     "include_crops": true,
                     "include_originals": true,
+                    "include_metadata": false,
+                    "include_results": false,
+                    "include_index": false,
+                    "compress": false,
+                    "as_user": "demo"
+                  }
+                },
+                "batch cameras with date range with originals resized to 320x240": {
+                  "summary": "batch camera date range example with originals resized to 320x240",
+                  "description": "batch camera date range example with originals resized to 320x240",
+                  "value": {
+                    "config_name": "sample_tracking",
+                    "date_folder": "2026-01-01",
+                    "camera_name": [
+                      "handgun_warehouse_20240920_113909",
+                      "rifle_office_20240924_183659"
+                    ],
+                    "max_frames": 10,
+                    "start_time": "2024-04-04 00:00:00",
+                    "end_time": "2024-04-05 00:00:00",
+                    "include_crops": false,
+                    "include_originals": true,
+                    "resize_to": "320x240",
                     "include_metadata": false,
                     "include_results": false,
                     "include_index": false,
@@ -10749,6 +10901,30 @@
                     "end_time": "2024-09-27 20:04:00",
                     "include_crops": false,
                     "include_originals": true,
+                    "as_user": "demo"
+                  }
+                },
+                "similarity-sorted original images resized to 320x240": {
+                  "summary": "original images resized to 320x240 filtered by cameras",
+                  "description": "original images resized to 320x240 filtered by cameras",
+                  "value": {
+                    "config_name": "sample_tracking_track",
+                    "track_id": "suspect",
+                    "index_start": 0,
+                    "max_story": 300,
+                    "sort_type": "Similarity (Desc)",
+                    "camera_name": [
+                      "camera1_handgun_20240927_195958",
+                      "camera2_handgun_20240927_195959"
+                    ],
+                    "start_time": "2024-09-27 20:02:56",
+                    "end_time": "2024-09-27 20:04:00",
+                    "include_crops": false,
+                    "include_originals": true,
+                    "resize_to": [
+                      320,
+                      240
+                    ],
                     "as_user": "demo"
                   }
                 },
@@ -14040,6 +14216,21 @@
             "description": "the maximum frames to grab",
             "default": 10
           },
+          "resize_to": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resize To",
+            "description": "Resize large original images to this exact [width, height]. Accepts a 'WxH' string (e.g., '320x240') or a [width, height] list of ints. If None, originals are returned at full size"
+          },
           "include_crops": {
             "anyOf": [
               {
@@ -14169,6 +14360,22 @@
             "index_start": 0,
             "max_frames": 10,
             "summary": "single camera index range example"
+          },
+          {
+            "camera_name": "camera1_handgun_20240927_195958",
+            "compress": true,
+            "config_name": "sample_tracking",
+            "date_folder": "2026-01-01",
+            "event_type": "keyframes",
+            "include_crops": false,
+            "include_index": false,
+            "include_metadata": false,
+            "include_originals": true,
+            "include_results": false,
+            "index_start": 0,
+            "max_frames": 10,
+            "resize_to": "320x240",
+            "summary": "single camera index range with resized originals"
           }
         ]
       },
@@ -15438,6 +15645,21 @@
             "title": "Gps",
             "description": "Gps coordinate (lat, lon)"
           },
+          "resize_to": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resize To",
+            "description": "Resize large original images to this exact [width, height]. Accepts a 'WxH' string (e.g., '320x240') or a [width, height] list of ints. If None, originals are returned at full size"
+          },
           "include_originals": {
             "anyOf": [
               {
@@ -15510,6 +15732,25 @@
             "index_start": 0,
             "max_story": 300,
             "start_time": "2024-09-27 20:02:56",
+            "track_id": "suspect"
+          },
+          {
+            "as_user": "demo",
+            "camera_name": [
+              "camera1_handgun_20240927_195958",
+              "camera2_handgun_20240927_195959"
+            ],
+            "config_name": "sample_tracking_track",
+            "include_crops": false,
+            "include_originals": true,
+            "index_start": 0,
+            "max_story": 300,
+            "resize_to": [
+              320,
+              240
+            ],
+            "sort_type": "Similarity (Desc)",
+            "summary": "similarity-sorted original images resized to 320x240",
             "track_id": "suspect"
           }
         ]
@@ -16053,6 +16294,21 @@
             "title": "Gps",
             "description": "Gps coordinate (lat, lon)"
           },
+          "resize_to": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resize To",
+            "description": "Resize large original images to this exact [width, height]. Accepts a 'WxH' string (e.g., '320x240') or a [width, height] list of ints. If None, originals are returned at full size"
+          },
           "category": {
             "$ref": "#/components/schemas/CategoryEnum",
             "description": "The type of box of interest",
@@ -16144,6 +16400,24 @@
             "image_path": "sample_tracking_track_suspect_track_0.jpg",
             "max_images": 100,
             "summary": "retrieves group1 in default groups",
+            "time_filter": "5m"
+          },
+          {
+            "camera_time": "2024-09-27 20:00:00",
+            "category": "any person",
+            "compress": false,
+            "config_name": "sample_tracking",
+            "date_folder": "2026-01-01",
+            "event_type": "keyframes",
+            "gps": [
+              36.105166144463404,
+              -115.17301132670805
+            ],
+            "gps_filter": "60",
+            "image_path": "sample_tracking_track_suspect_track_0.jpg",
+            "max_images": 100,
+            "resize_to": "320x240",
+            "summary": "gets similar images with originals resized to 320x240",
             "time_filter": "5m"
           }
         ]
@@ -16377,6 +16651,21 @@
             "title": "End Time",
             "description": "end time in YYYY-MM-DD HH:MM:SS format, if not using index (can be None for any end time)"
           },
+          "resize_to": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resize To",
+            "description": "Resize large original images to this exact [width, height]. Accepts a 'WxH' string (e.g., '320x240') or a [width, height] list of ints. If None, originals are returned at full size"
+          },
           "include_crops": {
             "anyOf": [
               {
@@ -16528,6 +16817,24 @@
             "max_frames": 10,
             "start_time": "2024-04-04 00:00:00",
             "summary": "batch camera index range example with originals"
+          },
+          {
+            "as_user": "demo",
+            "camera_name": [
+              "camera_1",
+              "camera_2"
+            ],
+            "compress": true,
+            "config_name": "sample_tracking",
+            "date_folder": "2026-01-01",
+            "include_crops": false,
+            "include_index": false,
+            "include_metadata": false,
+            "include_originals": true,
+            "include_results": false,
+            "max_notifications": 10,
+            "resize_to": "320x240",
+            "summary": "batch camera notifications with resized originals"
           }
         ]
       },
@@ -17677,6 +17984,21 @@
             "title": "End Time",
             "description": "end time in YYYY-MM-DD HH:MM:SS format, if not using index (can be None for any end time)"
           },
+          "resize_to": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resize To",
+            "description": "Resize large original images to this exact [width, height]. Accepts a 'WxH' string (e.g., '320x240') or a [width, height] list of ints. If None, originals are returned at full size"
+          },
           "include_crops": {
             "anyOf": [
               {
@@ -17822,6 +18144,29 @@
             "max_frames": 10,
             "start_time": "2024-04-04 00:00:00",
             "summary": "batch camera date range example with original images"
+          },
+          {
+            "as_user": "demo",
+            "camera_name": [
+              "camera_1",
+              "camera_2"
+            ],
+            "compress": true,
+            "config_name": "sample_tracking",
+            "date_folder": "2026-01-01",
+            "end_time": "2024-04-05 00:00:00",
+            "include_crops": false,
+            "include_index": false,
+            "include_metadata": false,
+            "include_originals": true,
+            "include_results": false,
+            "max_frames": 10,
+            "resize_to": [
+              320,
+              240
+            ],
+            "start_time": "2024-04-04 00:00:00",
+            "summary": "batch camera date range example with resized originals"
           }
         ]
       },
